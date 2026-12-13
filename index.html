@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator FSM: DFA &amp; NFA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Simulator FSM: DFA &amp; NFA</h1>
+  <p>Definisikan mesin, lihat diagramnya, lalu uji string langkah demi langkah.</p>
+</header>
+<main>
+  <section class="stack" aria-label="Definisi mesin">
+    <div>
+      <label for="preset">Contoh mesin</label>
+      <select id="preset"></select>
+    </div>
+    <div>
+      <label for="def">Definisi mesin <span id="type">–</span></label>
+      <textarea id="def" spellcheck="false"></textarea>
+    </div>
+    <div id="err" hidden role="alert"></div>
+    <details>
+      <summary>Panduan format</summary>
+      <p>Isi <code>state:</code>, <code>awal:</code>, <code>akhir:</code>, <code>alfabet:</code>, lalu <code>transisi:</code> (kata kunci bahasa Inggris seperti <code>states</code> dan <code>start</code> juga diterima). Satu transisi per baris: <code>q0,a -&gt; q1</code>. Untuk NFA, tulis beberapa target (<code>q0,a -&gt; q0,q1</code>) atau ulangi baris dengan asal dan simbol yang sama. Transisi ε ditulis <code>eps</code> atau <code>epsilon</code>. Karakter setelah <code>#</code> dianggap komentar. Setiap karakter pada string uji adalah satu simbol.</p>
+    </details>
+  </section>
+
+  <div class="stack" style="min-width:0">
+    <section>
+      <h2>Diagram</h2>
+      <div class="canvas"><svg id="svg" viewBox="0 0 900 520" role="img" aria-label="Diagram state mesin"></svg></div>
+      <p class="hint">Seret state untuk mengatur ulang posisinya. Kuning: state aktif. Hijau: diterima. Merah: ditolak. Panah oranye: transisi yang baru dipakai.</p>
+    </section>
+    <section class="stack">
+      <h2>Simulasi string uji</h2>
+      <div class="row">
+        <div style="flex:1;min-width:160px">
+          <label for="str">String uji</label>
+          <input type="text" id="str" value="aab" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+      <div class="row">
+        <button class="p" id="bStart">Mulai / Reset</button>
+        <button id="bBack">Langkah Mundur</button>
+        <button id="bFwd">Langkah Maju</button>
+        <button id="bRun">Jalankan Semua</button>
+      </div>
+      <div id="tape" aria-label="Pita input"></div>
+      <div id="res" class="res" aria-live="polite"></div>
+      <ol id="trace" aria-label="Riwayat langkah"></ol>
+    </section>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
